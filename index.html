@@ -111,7 +111,93 @@ footer{background:#073b43;color:#d9eeee;text-align:center;padding:24px}
     Contact Coron Connect to request a listing.
   </p>
 </section>
- <section class="cta"><h2>From Coron to the World 🌍</h2><p>One mall. Many countries. Endless discoveries. Join our growing community of shops, creators, and businesses.</p><a class="btn" href="#marketplace">Browse categories</a><a class="btn" href="#sell">Free Seller Listing</a></section>
+ <section class="cta">
+<section style="padding:45px 7%;background:#fff8ed;">
+  <h2 style="color:#08765c;">🏡 List Your Property</h2>
+  <p>Are you a property owner or real estate agent? Advertise your property with Coron Connect!</p>
+
+  <div style="max-width:600px;margin:auto;">
+    <form id="propertyForm">
+      <p>Full Name</p>
+      <input id="owner" type="text" placeholder="Your name" required style="width:100%;padding:12px;margin-bottom:12px;">
+
+      <p>Property Type</p>
+      <select id="ptype" required style="width:100%;padding:12px;margin-bottom:12px;">
+        <option value="">Select property type</option>
+        <option>House</option>
+        <option>Land / Lot</option>
+        <option>Condominium</option>
+        <option>Resort / Hotel</option>
+        <option>Beachfront Property</option>
+        <option>Apartment / Rental</option>
+        <option>Commercial Property</option>
+      </select>
+
+      <p>Listing Type</p>
+      <select id="listingType" style="width:100%;padding:12px;margin-bottom:12px;">
+        <option>For Sale</option>
+        <option>For Rent</option>
+      </select>
+
+      <p>Property Location</p>
+      <input id="location" type="text" placeholder="City, country" required style="width:100%;padding:12px;margin-bottom:12px;">
+
+      <p>Price</p>
+      <input id="price" type="text" placeholder="Enter price and currency" required style="width:100%;padding:12px;margin-bottom:12px;">
+
+      <p>Property Description</p>
+      <textarea id="description" placeholder="Describe your property..." required style="width:100%;padding:12px;margin-bottom:12px;"></textarea>
+
+      <p>Property Photo Link (optional)</p>
+      <input id="photo" type="url" placeholder="Paste photo link" style="width:100%;padding:12px;margin-bottom:15px;">
+
+      <button type="button" onclick="sendProperty('email')" style="width:100%;padding:14px;background:#08765c;color:white;border:0;border-radius:8px;margin-bottom:10px;">
+        📧 Submit via Email
+      </button>
+
+      <button type="button" onclick="sendProperty('whatsapp')" style="width:100%;padding:14px;background:#159447;color:white;border:0;border-radius:8px;">
+        💬 Submit via WhatsApp
+      </button>
+    </form>
+  </div>
+</section>
+
+<script>
+function sendProperty(method) {
+  const fields = [
+    ['Owner', 'owner'],
+    ['Property Type', 'ptype'],
+    ['Listing', 'listingType'],
+    ['Location', 'location'],
+    ['Price', 'price'],
+    ['Description', 'description'],
+    ['Photo Link', 'photo']
+  ];
+
+  const form = document.getElementById('propertyForm');
+  if (!form.reportValidity()) return;
+
+  let message = 'CORON CONNECT PROPERTY SUBMISSION\n\n';
+  fields.forEach(([label, id]) => {
+    message += label + ': ' +
+      document.getElementById(id).value + '\n';
+  });
+
+  if (method === 'email') {
+    window.location.href =
+      'mailto:tyfidz1632@gmail.com?subject=' +
+      encodeURIComponent('New Property Listing') +
+      '&body=' + encodeURIComponent(message);
+  } else {
+    window.open(
+      'https://wa.me/639483286427?text=' +
+      encodeURIComponent(message),
+      '_blank'
+    );
+  }
+}
+</script>
+ <h2>From Coron to the World 🌍</h2><p>One mall. Many countries. Endless discoveries. Join our growing community of shops, creators, and businesses.</p><a class="btn" href="#marketplace">Browse categories</a><a class="btn" href="#sell">Free Seller Listing</a></section>
 </main>
 <footer>© 2026 Coron Connect Global Mall · Shop Worldwide • Discover Local • Connect Globally<br><small>Started in Coron, Palawan, Philippines</small></footer>
 <script>
