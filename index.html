@@ -27,7 +27,15 @@ footer{background:#073b43;color:#d9eeee;text-align:center;padding:24px}
 @media(max-width:600px){section{padding:38px 6%}.hero{padding:52px 6%}}
 </style>
 </head>
-<body>
+<body><script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register(
+      "/coron-connect/service-worker.js"
+    );
+  });
+}
+</script>
 <header><div class="logo">🌍 Coron Connect <small style="display:block;font-size:.68rem;letter-spacing:1.5px">GLOBAL MALL</small></div><nav><a href="#countries">Shop by Country</a><a href="#marketplace">Marketplace</a><a href="#digital">Digital Shop</a><a href="#flights">Flights</a><a href="#discover">Coron Travel</a><a href="#sell">Join as Seller</a></nav></header>
 <main>
 <div class="hero"><h1>One Mall. Many Countries. Endless Discoveries.</h1><p>Shop and discover products, creative digital downloads, and businesses from around the world—while celebrating our home in Coron, Palawan.</p><a class="btn" href="#marketplace">Explore Global Mall</a><a class="btn" href="#sell">Join as a Seller</a></div>
